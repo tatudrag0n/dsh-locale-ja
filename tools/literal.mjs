@@ -229,7 +229,7 @@ export function splitArguments(text) {
 
 /** Resolve a `const NAME = <literal>` declaration into its parsed value. */
 export function resolveDeclaration(text, name) {
-  const escaped = name.replace(/\$/gu, '\\$')
+  const escaped = name.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')
   const re = new RegExp(`(?:const|let|var)\\s+${escaped}\\s*=\\s*`, 'gu')
   for (const match of text.matchAll(re)) {
     const at = skipTrivia(text, match.index + match[0].length)
